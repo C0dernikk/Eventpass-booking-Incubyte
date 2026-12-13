@@ -34,3 +34,33 @@ export interface PublicUser {
 export interface LoginResult {
   token: string;
 }
+
+export interface CreateEventInput {
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  dateTime: string | Date;
+  ticketPrice: number;
+  seatsAvailable: number;
+}
+
+export interface UpdateEventInput {
+  eventCode?: string;
+  name?: string;
+  venue?: string;
+  category?: string;
+  dateTime?: string | Date;
+  ticketPrice?: number;
+  seatsAvailable?: number;
+}
+
+export interface EventSearchFilters {
+  name?: string;
+  venue?: string;
+  category?: string;
+  startDate?: Date;
+  endDate?: Date;
+  minPrice?: number;
+  maxPrice?: number;
+}
