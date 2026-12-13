@@ -23,18 +23,18 @@ model User {
 
 model Event {
   id             String    @id @default(uuid())
-  title          String
-  description    String
+  eventCode      String    @unique @map("event_code")
+  name           String
   venue          String
-  eventDate      DateTime  @map("event_date")
-  totalSeats     Int       @map("total_seats")
-  availableSeats Int       @map("available_seats")
-  priceCents     Int       @map("price_cents")
+  category       String
+  dateTime       DateTime  @map("date_time")
+  ticketPrice    Float     @map("ticket_price")
+  seatsAvailable Int       @map("seats_available")
   createdAt      DateTime  @default(now()) @map("created_at")
   updatedAt      DateTime  @updatedAt @map("updated_at")
   bookings       Booking[]
 
-  @@index([eventDate])
+  @@index([dateTime])
   @@map("events")
 }
 
