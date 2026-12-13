@@ -2,9 +2,8 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// Switch provider to "postgresql" when migrating to PostgreSQL in production.
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
