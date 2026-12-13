@@ -39,14 +39,13 @@ model Event {
 }
 
 model Booking {
-  id              String   @id @default(uuid())
-  userId          String   @map("user_id")
-  eventId         String   @map("event_id")
-  seats           Int
-  totalPriceCents Int      @map("total_price_cents")
-  status          String   @default("CONFIRMED")
-  createdAt       DateTime @default(now()) @map("created_at")
-  updatedAt       DateTime @updatedAt @map("updated_at")
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  eventId    String   @map("event_id")
+  tickets    Int
+  totalPrice Float    @map("total_price")
+  status     String   @default("CONFIRMED")
+  bookedAt   DateTime @default(now()) @map("booked_at")
 
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
