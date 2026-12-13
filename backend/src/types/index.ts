@@ -4,3 +4,33 @@ export interface HealthStatus {
   uptime: number;
   database: 'connected' | 'disconnected';
 }
+
+export type UserRole = 'USER' | 'ADMIN';
+
+export interface AuthTokenPayload {
+  userId: string;
+  role: string;
+}
+
+export interface RegisterInput {
+  name: string;
+  email: string;
+  password: string;
+}
+
+export interface LoginInput {
+  email: string;
+  password: string;
+}
+
+export interface PublicUser {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  createdAt: Date;
+}
+
+export interface LoginResult {
+  token: string;
+}
