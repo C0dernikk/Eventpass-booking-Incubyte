@@ -41,10 +41,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((toast) => {
           const styles =
             toast.variant === 'success'
-              ? 'border-emerald-500/40 bg-emerald-950/95 text-emerald-100'
+              ? 'border-emerald-500/30 bg-[#141419]/95 text-emerald-200'
               : toast.variant === 'error'
-                ? 'border-rose-500/40 bg-rose-950/95 text-rose-100'
-                : 'border-sky-500/40 bg-slate-900/95 text-slate-100';
+                ? 'border-rose-500/30 bg-[#141419]/95 text-rose-200'
+                : 'border-zinc-700 bg-[#141419]/95 text-zinc-100';
 
           const Icon =
             toast.variant === 'success'

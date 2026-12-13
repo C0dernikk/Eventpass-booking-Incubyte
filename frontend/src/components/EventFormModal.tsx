@@ -95,19 +95,19 @@ export function EventFormModal({ isOpen, initialEvent, onSubmit, onClose }: Even
   };
 
   const inputClass =
-    'mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500';
+    'mt-1 w-full rounded-lg border border-zinc-800 bg-[#0B0B0F] px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-[#FF5A36] focus:outline-none focus:ring-1 focus:ring-[#FF5A36] tabular-nums';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+      <div className="animate-modal-in w-full max-w-lg rounded-2xl border border-zinc-800 bg-[#141419] p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
           <h2 className="text-lg font-semibold text-white">
             {isEditing ? 'Edit Event' : 'Create New Event'}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors"
+            className="rounded-lg p-1 text-zinc-400 hover:bg-[#1C1C24] hover:text-white transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
@@ -115,7 +115,7 @@ export function EventFormModal({ isOpen, initialEvent, onSubmit, onClose }: Even
         </div>
 
         {error && (
-          <div className="mt-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-200">
+          <div className="mt-4 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-200">
             {error}
           </div>
         )}
@@ -123,18 +123,18 @@ export function EventFormModal({ isOpen, initialEvent, onSubmit, onClose }: Even
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-slate-300">Event Code</label>
+              <label className="block text-xs font-medium text-zinc-400">Event Code</label>
               <input
                 type="text"
                 value={eventCode}
                 onChange={(e) => setEventCode(e.target.value)}
                 placeholder="EVT-2027-01"
-                className={inputClass}
+                className={`${inputClass} font-mono`}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300">Category</label>
+              <label className="block text-xs font-medium text-zinc-400">Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
@@ -150,7 +150,7 @@ export function EventFormModal({ isOpen, initialEvent, onSubmit, onClose }: Even
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300">Event Name</label>
+            <label className="block text-xs font-medium text-zinc-400">Event Name</label>
             <input
               type="text"
               value={name}
@@ -162,7 +162,7 @@ export function EventFormModal({ isOpen, initialEvent, onSubmit, onClose }: Even
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-slate-300">Venue</label>
+              <label className="block text-xs font-medium text-zinc-400">Venue</label>
               <input
                 type="text"
                 value={venue}
@@ -173,7 +173,7 @@ export function EventFormModal({ isOpen, initialEvent, onSubmit, onClose }: Even
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300">Date & Time</label>
+              <label className="block text-xs font-medium text-zinc-400">Date & Time</label>
               <input
                 type="datetime-local"
                 value={dateTime}
@@ -185,7 +185,7 @@ export function EventFormModal({ isOpen, initialEvent, onSubmit, onClose }: Even
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-slate-300">Ticket Price ($)</label>
+              <label className="block text-xs font-medium text-zinc-400">Ticket Price ($)</label>
               <input
                 type="number"
                 min="0"
@@ -198,7 +198,7 @@ export function EventFormModal({ isOpen, initialEvent, onSubmit, onClose }: Even
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300">Seats Available</label>
+              <label className="block text-xs font-medium text-zinc-400">Seats Available</label>
               <input
                 type="number"
                 min="0"
@@ -216,14 +216,14 @@ export function EventFormModal({ isOpen, initialEvent, onSubmit, onClose }: Even
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800 transition-colors cursor-pointer"
+              className="rounded-lg border border-zinc-800 bg-[#1C1C24] px-4 py-2 text-sm font-medium text-zinc-300 hover:border-zinc-700 hover:text-white transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50 transition-colors cursor-pointer"
+              className="rounded-lg bg-[#FF5A36] px-4 py-2 text-sm font-semibold text-white hover:bg-[#FF6B4A] active:scale-95 disabled:opacity-50 transition-all cursor-pointer"
             >
               {isSubmitting ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Event'}
             </button>
