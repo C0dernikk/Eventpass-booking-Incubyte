@@ -61,14 +61,18 @@ export class PrismaEventRepository implements IEventRepository {
   async search(filters: EventSearchFilters): Promise<Event[]> {
     const where: Prisma.EventWhereInput = {};
 
-    if (filters.name) {
-      where.name = { contains: filters.name };
+    const name = filters.name?.trim();
+    const venue = filters.venue?.trim();
+    const category = filters.category?.trim();
+
+    if (name) {
+      where.name = { contains: name, mode: 'insensitive' };
     }
-    if (filters.venue) {
-      where.venue = { contains: filters.venue };
+    if (venue) {
+      where.venue = { contains: venue, mode: 'insensitive' };
     }
-    if (filters.category) {
-      where.category = { contains: filters.category };
+    if (category) {
+      where.category = { equals: category, mode: 'insensitive' };
     }
     if (filters.startDate || filters.endDate) {
       where.dateTime = {

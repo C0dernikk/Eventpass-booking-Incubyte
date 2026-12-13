@@ -99,13 +99,13 @@ export function EventsDashboardPage({
       const selectedCat = overrides?.category ?? activeCategory;
 
       const params: EventSearchParams = {
-        name: nameFilter,
-        venue: venueFilter,
+        name: nameFilter.trim() || undefined,
+        venue: venueFilter.trim() || undefined,
         category: selectedCat === 'All Events' ? undefined : selectedCat,
         startDate: startDateFilter ? new Date(startDateFilter).toISOString() : undefined,
         endDate: endDateFilter ? new Date(`${endDateFilter}T23:59:59`).toISOString() : undefined,
-        minPrice: minPriceFilter,
-        maxPrice: maxPriceFilter,
+        minPrice: minPriceFilter.trim() || undefined,
+        maxPrice: maxPriceFilter.trim() || undefined,
       };
 
       const hasAnyFilter = Object.values(params).some((v) => v !== undefined && v.trim() !== '');

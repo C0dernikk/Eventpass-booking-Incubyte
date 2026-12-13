@@ -247,6 +247,34 @@ describe('Events Module (Red Phase)', () => {
       expect(byDateRange.body).toHaveLength(1);
       expect(byDateRange.body[0].eventCode).toBe('EVT-TECH');
     });
+
+    it('matches lowercase and partial queries for name and venue regardless of casing', async () => {
+      await prisma.event.create({
+        data: {
+          eventCode: 'EVT-SYMPH',
+          name: 'Midnight Symphony Orchestra',
+          venue: 'Royal Albert Hall',
+          category: 'Concert',
+          dateTime: new Date(futureDate(15)),
+          ticketPrice: 90,
+          seatsAvailable: 120,
+        },
+      });
+
+      const byLowerName = await request(app)
+        .get('/api/events/search?name=symphony')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(byLowerName.status).toBe(200);
+      expect(byLowerName.body).toHaveLength(1);
+      expect(byLowerName.body[0].eventCode).toBe('EVT-SYMPH');
+
+      const byLowerVenue = await request(app)
+        .get('/api/events/search?venue=%20royal%20')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(byLowerVenue.status).toBe(200);
+      expect(byLowerVenue.body).toHaveLength(1);
+      expect(byLowerVenue.body[0].eventCode).toBe('EVT-SYMPH');
+    });
   });
 
   describe('PUT /api/events/:id (Admin only)', () => {
