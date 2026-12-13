@@ -2,6 +2,21 @@
 
 A full-stack Event Ticket Booking System built with **Clean Architecture**, **SOLID principles**, and strict **Test-Driven Development (TDD)** from day one.
 
+## Live Application
+
+- **Live Frontend (Vercel):** https://eventpass-booking-incubyte.vercel.app
+- **Live Backend API (Render):** https://eventpass-booking-incubyte.onrender.com/api
+- **API Health Check:** https://eventpass-booking-incubyte.onrender.com/api/health
+- **GitHub Repository:** https://github.com/C0dernikk/Eventpass-booking-Incubyte
+
+> **Note:** The backend is hosted on Render's free tier and may take **~30–40 seconds** to wake up from a cold start on the very first request.
+
+## Author & Contact
+
+- **Author:** Nikhil Gupta
+- **GitHub:** https://github.com/C0dernikk
+- **LinkedIn / Portfolio:** https://www.linkedin.com/in/devnikk
+
 ---
 
 ## 1. Project Overview & Architecture
@@ -147,6 +162,8 @@ npm run dev
 
 ## 5. Screenshots
 
+<!-- [TODO: Verify screenshot filenames match docs/screenshots/] -->
+
 - **Login & Quick Reviewer Sign-In**  
   ![Login Page](docs/screenshots/01-login.png)
 
@@ -234,3 +251,6 @@ Ran all test suites.
 
 ### Reflection on TDD & Human Architectural Review
 Enforcing strict Red-phase commits before any implementation ensured every requirement—including edge cases like `0`, negative, and decimal ticket counts, past-event guards, duplicate `eventCode` conflicts (`409`), and cross-user cancellation blocks (`403`)—was verified by automated tests rather than assumed. Human architectural review kept controllers thin, enforced dependency inversion via repository interfaces, and caught environment subtleties (such as TypeScript/Jest compatibility, Express route ordering for `/events/search` before `/events/:id`, and SQLite worker serialization) early in the cycle.
+
+### Session Logs
+- The complete, unedited AI session transcript is preserved in [prompts/antigravity-session.jsonl](prompts/antigravity-session.jsonl) for full transparency.
